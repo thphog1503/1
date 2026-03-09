@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Gacha VIP 10 - Liên Quân Mobile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            70% { transform: translate(3px, 1px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .vip-win { animation: shake 0.5s infinite; }
+        .gacha-card:active { transform: scale(0.95); }
+    </style>
+</head>
+<body class="bg-slate-950 text-white font-sans selection:bg-yellow-500 selection:text-black">
+
+    <header class="p-4 bg-slate-900 border-b border-yellow-500/50 flex justify-between items-center sticky top-0 z-50 backdrop-blur-md">
+        <h1 class="text-2xl font-black text-yellow-500 tracking-tighter italic">GACHA <span class="text-white">LQ</span></h1>
+        <div id="user-info" class="flex items-center gap-4">
+            <div class="text-right">
+                <p id="balance-display" class="font-bold text-green-400 leading-none">Số dư: 0đ</p>
+                <p class="text-[10px] text-slate-500 uppercase tracking-widest">Tài khoản Admin</p>
+            </div>
+            <button onclick="toggleAuth()" id="auth-btn" class="bg-yellow-600 px-5 py-2 rounded-full font-bold hover:bg-yellow-500 transition-all shadow-lg shadow-yellow-900/20">Đăng Nhập</button>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-6">
+        <div class="relative overflow-hidden bg-gradient-to-br from-yellow-600 to-yellow-900 p-8 rounded-3xl mb-12 shadow-2xl border border-yellow-400/30">
+            <div class="relative z-10">
+                <h2 class="text-4xl font-black italic mb-2">SỰ KIỆN VIP 10</h2>
+                <p class="text-yellow-100 opacity-90 text-lg">Đăng nhập nhận ngay <span class="bg-white text-yellow-800 px-2 py-0.5 rounded-lg font-bold">100.000đ</span> vào tài khoản!</p>
+            </div>
+            <div class="absolute -right-10 -bottom-10 text-9xl opacity-10 rotate-12">🎮</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="group relative bg-slate-900 p-8 rounded-3xl border border-slate-800 hover:border-orange-500 transition-all duration-300">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-600 px-4 py-1 rounded-full text-xs font-bold uppercase">Tỉ lệ VIP 10: 30%</div>
+                <div class="text-6xl mb-6 group-hover:scale-110 transition-transform">📦</div>
+                <h3 class="text-xl font-bold mb-2">Túi Hạng Đồng</h3>
+                <p class="text-slate-500 text-sm mb-6 font-medium">Cơ hội trúng acc ngon giá rẻ</p>
+                <div class="text-3xl font-black text-white mb-6">20k</div>
+                <button onclick="askConfirm('Đồng', 20000)" class="w-full bg-slate-800 py-4 rounded-2xl font-bold group-hover:bg-orange-600 transition-colors">MUA NGAY</button>
+            </div>
+
+            <div class="group relative bg-slate-900 p-8 rounded-3xl border border-slate-800 hover:border-slate-400 transition-all duration-300">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-slate-500 px-4 py-1 rounded-full text-xs font-bold uppercase">Tỉ lệ VIP 10: 40%</div>
+                <div class="text-6xl mb-6 group-hover:scale-110 transition-transform">🥈</div>
+                <h3 class="text-xl font-bold mb-2">Túi Hạng Bạc</h3>
+                <p class="text-slate-500 text-sm mb-6 font-medium">Tăng cao tỉ lệ trúng VIP 10</p>
+                <div class="text-3xl font-black text-white mb-6">50k</div>
+                <button onclick="askConfirm('Bạc', 50000)" class="w-full bg-slate-800 py-4 rounded-2xl font-bold group-hover:bg-slate-500 transition-colors">MUA NGAY</button>
+            </div>
+
+            <div class="group relative bg-slate-900 p-8 rounded-3xl border-2 border-yellow-500/20 hover:border-yellow-500 transition-all duration-300 shadow-yellow-500/5 shadow-2xl">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-yellow-500 text-black px-4 py-1 rounded-full text-xs font-bold uppercase italic">Tỉ lệ VIP 10: 60%</div>
+                <div class="text-6xl mb-6 group-hover:scale-110 transition-transform">👑</div>
+                <h3 class="text-xl font-bold mb-2 text-yellow-500 uppercase italic">Túi Hoàng Kim</h3>
+                <p class="text-slate-400 text-sm mb-6 font-medium font-bold">Siêu tỉ lệ - Không mua là lỗ</p>
+                <div class="text-3xl font-black text-white mb-6">100k</div>
+                <button onclick="askConfirm('Vàng', 100000)" class="w-full bg-yellow-600 text-white py-4 rounded-2xl font-bold hover:bg-yellow-500 transition-colors shadow-lg shadow-yellow-600/20">SĂN VIP 10</button>
+            </div>
+        </div>
+
+        <div class="mt-16 p-6 bg-slate-900/50 rounded-2xl border border-slate-800">
+            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Hoạt động mới nhất</h4>
+            <div class="space-y-3" id="fake-log">
+                <div class="text-sm text-slate-400">🔥 Người chơi <span class="text-white">hoang_pro</span> vừa trúng <span class="text-yellow-500 font-bold">VIP 10</span> từ Túi Vàng!</div>
+            </div>
+        </div>
+    </main>
+
+    <div id="confirm-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[100] backdrop-blur-sm p-4">
+        <div class="bg-slate-900 p-8 rounded-[2rem] border border-slate-700 max-w-sm w-full text-center shadow-2xl">
+            <div class="w-16 h-16 bg-yellow-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="text-2xl">❓</span>
+            </div>
+            <h3 class="text-2xl font-black mb-2 uppercase">Xác nhận mua?</h3>
+            <p id="confirm-text" class="text-slate-400 mb-8 leading-relaxed"></p>
+            <div class="flex gap-3">
+                <button onclick="closeConfirm()" class="flex-1 py-4 rounded-2xl font-bold bg-slate-800 hover:bg-slate-700 transition-colors uppercase text-xs">Để sau</button>
+                <button id="final-buy-btn" class="flex-1 py-4 rounded-2xl font-bold bg-yellow-600 hover:bg-yellow-500 transition-all uppercase text-xs shadow-lg shadow-yellow-600/20">Chốt luôn</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="result-modal" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-[200] p-4">
+        <div id="result-content" class="bg-slate-900 p-10 rounded-[3rem] border-4 border-yellow-500 max-w-md w-full text-center relative overflow-hidden">
+            </div>
+    </div>
+
+    <script>
+        let balance = 0;
+        let isLoggedIn = false;
+        let currentPack = null;
+
+        function toggleAuth() {
+            isLoggedIn = !isLoggedIn;
+            const btn = document.getElementById('auth-btn');
+            if(isLoggedIn) {
+                btn.innerText = "Đăng Xuất";
+                balance = 100000;
+                updateUI();
+                alert("Hệ thống: Đã tặng 100.000đ vào tài khoản trải nghiệm!");
+            } else {
+                location.reload();
+            }
+        }
+
+        function updateUI() {
+            document.getElementById('balance-display').innerText = `Số dư: ${balance.toLocaleString()}đ`;
+        }
+
+        function askConfirm(tier, price) {
+            if(!isLoggedIn) return alert("Bạn cần Đăng Nhập để nhận 100k trước!");
+            if(balance < price) return alert("Hết tiền rồi! Đăng xuất rồi đăng nhập lại để lấy thêm 100k nhé.");
+            
+            currentPack = { tier, price };
+            document.getElementById('confirm-text').innerHTML = `Bạn chắc chắn muốn mở <b class="text-white">Túi ${tier}</b> với giá <b class="text-yellow-500">${price.toLocaleString()}đ</b> chứ?`;
+            document.getElementById('final-buy-btn').onclick = executePurchase;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirm() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function executePurchase() {
+            closeConfirm();
+            balance -= currentPack.price;
+            updateUI();
+
+            const rand = Math.random() * 100;
+            let isVip = false;
+            
+            if (currentPack.tier === 'Đồng' && rand < 30) isVip = true;
+            else if (currentPack.tier === 'Bạc' && rand < 40) isVip = true;
+            else if (currentPack.tier === 'Vàng' && rand < 60) isVip = true;
+
+            const modal = document.getElementById('result-modal');
+            const content = document.getElementById('result-content');
+
+            if (isVip) {
+                content.innerHTML = `
+                    <div class="vip-win">
+                        <h2 class="text-5xl font-black text-yellow-500 mb-4 italic tracking-tighter">SIÊU CẤP MAY MẮN!</h2>
+                        <div class="text-8xl mb-4">🏆</div>
+                        <p class="text-xl text-white mb-2 uppercase font-bold">Bạn đã nhận được:</p>
+                        <p class="text-4xl font-black text-white bg-yellow-600 rounded-2xl py-3 shadow-xl mb-6">ACC VIP 10</p>
+                        <p class="text-yellow-200 italic mb-8 px-4">"Chúc mừng bạn! Bạn chính là người siêu may mắn nhất hôm nay!"</p>
+                        <div class="bg-black/50 p-4 rounded-2xl border border-yellow-500/50 font-mono text-sm mb-8">
+                            <p class="text-slate-400">Tài khoản: <span class="text-yellow-400">admin_vip10_99</span></p>
+                            <p class="text-slate-400">Mật khẩu: <span class="text-yellow-400">vjp_pro_999</span></p>
+                        </div>
+                        <button onclick="closeResult()" class="w-full bg-yellow-500 text-black py-4 rounded-2xl font-black uppercase shadow-lg shadow-yellow-500/40 hover:scale-105 transition-transform">Xác nhận nhận quà</button>
+                    </div>
+                `;
+            } else {
+                content.innerHTML = `
+                    <h2 class="text-2xl font-bold text-slate-400 mb-4 uppercase tracking-widest font-black">Kết Quả</h2>
+                    <div class="text-6xl mb-4 opacity-50">📦</div>
+                    <p class="text-lg text-white mb-6">Bạn nhận được:<br><b class="text-2xl text-blue-400">Acc Rank Tinh Anh (Vừa)</b></p>
+                    <div class="bg-black/50 p-4 rounded-2xl border border-slate-800 font-mono text-xs mb-8">
+                        <p class="text-slate-500 text-left">Tài khoản: shop_user_882</p>
+                        <p class="text-slate-500 text-left">Mật khẩu: game_882_ok</p>
+                    </div>
+                    <button onclick="closeResult()" class="w-full bg-slate-800 text-white py-4 rounded-2xl font-bold uppercase hover:bg-slate-700 transition-colors">Thử lại túi khác</button>
+                `;
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeResult() {
+            document.getElementById('result-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
